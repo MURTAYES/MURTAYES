@@ -1,0 +1,101 @@
+{
+  "username": "murtayes",
+  "headerName": "MURTAYES",
+  "role": "Full stack developer building web apps, systems tools & AI products",
+  "location": "DHAKA, BANGLADESH",
+  "photo": "profile/avatar.webp",
+  "photoCrop": {
+    "x": 0.1,
+    "y": 0.05,
+    "size": 0.8
+  },
+  "accent": "green",
+  "about": [
+    {
+      "message": "feat: building kickoff-arena turf booking & venue control room",
+      "date": "today"
+    },
+    {
+      "message": "learn: systems programming in Rust & TensorFlow pipelines",
+      "date": "this week"
+    },
+    {
+      "message": "ship: ApplyKit local-first Chrome extension & Vexor ERP",
+      "date": "last month"
+    },
+    {
+      "message": "init: started writing code at North South University",
+      "date": "2022"
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "JavaScript",
+    "Rust",
+    "Python",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "MongoDB",
+    "Prisma",
+    "Three.js",
+    "TensorFlow",
+    "Docker",
+    "Git"
+  ],
+  "projects": [
+    {
+      "name": "kickoff-arena",
+      "url": "https://github.com/MURTAYES/kickoff-arena",
+      "description": "Floodlit 5-a-side turf booking and venue control room for Uttara, Dhaka.",
+      "language": "TypeScript",
+      "tags": ["nextjs", "prisma", "threejs"]
+    },
+    {
+      "name": "cse323_xv6_smsl_nsu",
+      "url": "https://github.com/MURTAYES/cse323_xv6_smsl_nsu",
+      "description": "xv6-riscv operating system with lottery scheduler implementation.",
+      "language": "C",
+      "tags": ["xv6", "riscv", "os"]
+    },
+    {
+      "name": "ApplyKit",
+      "url": "https://github.com/MURTAYES/ApplyKit",
+      "description": "Local-first Chromium extension that autofills job forms in 1-click with zero telemetry.",
+      "language": "JavaScript",
+      "tags": ["extension", "privacy", "dom"]
+    },
+    {
+      "name": "vexor",
+      "url": "https://github.com/MURTAYES/vexor",
+      "description": "Jersey shop ERP with inventory management, invoice builder, and PDF generation.",
+      "language": "JavaScript",
+      "tags": ["react", "express", "mongodb"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "icon": "instagram",
+      "url": "https://instagram.com/murtayes.jarif"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/murtayes"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/samnun-murtayes-jarif"
+    },
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:samnun.jarif@northsouth.edu"
+    }
+  ]
+}
