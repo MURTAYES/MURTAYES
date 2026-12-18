@@ -35,5 +35,6 @@ assert.ok(readme.includes('width="49%"'), 'README.md missing 49% width cards');
 assert.ok(readme.includes('width="23%"'), 'README.md missing 23% width link buttons');
 assert.ok(!readme.includes('profile/cards/stats-'), 'README.md should not include stats card');
 assert.ok(!readme.includes('profile/cards/languages-'), 'README.md should not include languages card');
+assert.ok(!readme.includes('profile/cards/streak-'), 'README.md should not include streak card');
 
 console.log(`OK: Validated ${files.length} SVG cards and README.md`);

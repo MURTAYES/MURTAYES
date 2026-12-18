@@ -800,7 +800,7 @@ function pictureTag(name, alt, width) {
   return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg"><img src="profile/cards/${name}-light.svg" alt="${esc(alt)}" width="${width}"></picture>`;
 }
 
-function buildReadme(config, hasRealData) {
+function buildReadme(config) {
   const projects = (config.projects || []).slice(0, 4);
   const links = (config.links || []).slice(0, 4);
 
@@ -817,10 +817,6 @@ function buildReadme(config, hasRealData) {
     .map((l, i) => `  <a href="${esc(l.url)}">${pictureTag(`link-${i + 1}`, `${l.label} link`, '23%')}</a>`)
     .join('\n');
 
-  const streakSection = hasRealData
-    ? `\n<p align="center">\n  ${pictureTag('streak', 'Contribution Streak', '100%')}\n</p>\n`
-    : '';
-
   return `<p align="center">
   ${pictureTag('header', `${config.headerName} — ${config.role}`, '100%')}
 </p>
@@ -832,7 +828,7 @@ function buildReadme(config, hasRealData) {
 <p align="center">
   ${pictureTag('stack', 'Tech Stack', '100%')}
 </p>
-${streakSection}
+
 <p align="center">
   ${pictureTag('projects-heading', 'Projects', '100%')}
 </p>
@@ -851,8 +847,6 @@ ${linkRow}
 
 async function main() {
   const config = JSON.parse(await readFile(CONFIG_PATH, 'utf8'));
-  const hasRealData = existsSync(DATA_PATH);
-  const data = hasRealData ? { ...JSON.parse(await readFile(DATA_PATH, 'utf8')), isSample: false } : null;
 
   const portrait = await loadPortraitGrid(config);
   await mkdir(CARDS_DIR, { recursive: true });
@@ -863,7 +857,6 @@ async function main() {
       ['header', await renderHeader(config, portrait, theme)],
       ['about', await renderAbout(config, theme)],
       ['stack', await renderStack(config, theme)],
-      ...(hasRealData ? [['streak', await renderStreak(data, theme)]] : []),
       ['projects-heading', await renderProjectsHeading(config, theme)],
       ...(await Promise.all((config.projects || []).slice(0, 4).map(async (p, i) => [`project-${i + 1}`, await renderProjectCard(p, i, theme)]))),
       ...(await Promise.all((config.links || []).slice(0, 4).map(async (l, i) => [`link-${i + 1}`, await renderLinkCard(l, i, theme)]))),
@@ -875,8 +868,8 @@ async function main() {
     );
   }
 
-  await writeFile(README_PATH, buildReadme(config, hasRealData), 'utf8');
-  console.log(`Rendered SVG cards to profile/cards/ (${hasRealData ? 'live GitHub data' : 'no fake stats/streak'}) and updated README.md`);
+  await writeFile(README_PATH, buildReadme(config), 'utf8');
+  console.log('Rendered SVG cards to profile/cards/ and updated README.md');
 }
 
 main().catch((err) => {
